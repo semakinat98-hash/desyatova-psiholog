@@ -11,7 +11,7 @@
 <style>
   /* =========================================================
      Один и тот же экран в пяти спокойных цветовых гаммах и с двумя фото;
-     переключаются кнопками справа, клавишами 1–5 или ссылкой вида ?v=2&p=2
+     переключаются кнопками справа, клавишами 1–4 или ссылкой вида ?v=2&p=2
      ========================================================= */
   [data-theme="sage"] {
     --deep: #22382C;
@@ -31,16 +31,6 @@
     --btn: #8C4A33; --btn-ink: #FFFFFF; --btn-h: #7A3F2B; --link: #8C4A33;
     --ic-bg: #F6E0D3; --ic: #8C4A33; --logo-bg: #F6E0D3; --leaf: #B0694C;
     --sh: 140,74,51; --mist: 208,140,110; --tint: #F8DCC8; --tint-op: .55; --tint-mode: soft-light;
-    --serif: "Lora", serif; --em-font: "Lora", serif; --em-scale: 1; --em-style: normal;
-  }
-  [data-theme="rose"] {
-    --deep: #4C2232;
-    --page: #F7EAEA;
-    --ink: #3A2329; --mute: #76585F; --line: #EBD5D6;
-    --accent: #A0606F; --em: #8A4458; --gold: #C9976B;
-    --btn: #8A4458; --btn-ink: #FFFFFF; --btn-h: #74384A; --link: #8A4458;
-    --ic-bg: #F2DCDE; --ic: #8A4458; --logo-bg: #F2DCDE; --leaf: #A0606F;
-    --sh: 138,68,88; --mist: 190,110,130; --tint: #F3D6D4; --tint-op: .6; --tint-mode: soft-light;
     --serif: "Lora", serif; --em-font: "Lora", serif; --em-scale: 1; --em-style: normal;
   }
   [data-theme="cocoa"] {
@@ -285,7 +275,6 @@
 <div class="switch" role="group" aria-label="Вариант оформления">
   <button data-t="sage" class="on" title="Шалфей"><i style="background:#5E7D6A"></i>Шалфей</button>
   <button data-t="peach" title="Персик"><i style="background:#B0694C"></i>Персик</button>
-  <button data-t="rose" title="Пудра"><i style="background:#A0606F"></i>Пудра</button>
   <button data-t="cocoa" title="Какао"><i style="background:#8A6450"></i>Какао</button>
   <button data-t="sky" title="Небо"><i style="background:#4D7395"></i>Небо</button>
   <hr>
@@ -294,7 +283,7 @@
 </div>
 
 <script>
-  // переключение цветов и фото: кнопки, клавиши 1–6, ссылка вида ?v=2&p=2
+  // переключение цветов и фото: кнопки, клавиши 1–4, ссылка вида ?v=2&p=2
   (function () {
     var btns = document.querySelectorAll('.switch button[data-t]'), names = [].map.call(btns, function (b) { return b.dataset.t; });
     var pbs = document.querySelectorAll('.switch .pb');
