@@ -203,6 +203,8 @@
     .switch .pb { padding: 7px 6px; font-size: 10.5px; }
   }
   .sub .ln { display: block; }
+  /* с фото в пиджаке синий вариант не подходит */
+  [data-photo="jacket"] .switch button[data-t="sky"] { display: none; }
 </style>
 </head>
 <body>
@@ -296,12 +298,14 @@
     function setP(p) {
       document.documentElement.setAttribute('data-photo', p);
       if (p === 'jacket' && window.loadJacket) window.loadJacket();
+      if (p === 'jacket' && document.documentElement.getAttribute('data-theme') === 'sky') set('sage');
       pbs.forEach(function (b) { b.classList.toggle('on', b.dataset.p === p); });
     }
     pbs.forEach(function (b) { b.addEventListener('click', function () { setP(b.dataset.p); }); });
     var pq = new URLSearchParams(location.search).get('p');
     if (pq === '2') setP('jacket');
     function set(t) {
+      if (t === 'sky' && document.documentElement.getAttribute('data-photo') === 'jacket') return;
       document.documentElement.setAttribute('data-theme', t);
       btns.forEach(function (b) { b.classList.toggle('on', b.dataset.t === t); });
     }
