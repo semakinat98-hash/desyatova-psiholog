@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="sage" data-photo="blouse">
+<html lang="ru" data-theme="peach" data-photo="blouse">
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
@@ -281,8 +281,8 @@
 </ul>
 
 <div class="switch" role="group" aria-label="Вариант оформления">
-  <button data-t="sage" class="on" title="Шалфей"><i style="background:#6B9478"></i>Шалфей</button>
-  <button data-t="peach" title="Персик"><i style="background:#B0694C"></i>Персик</button>
+  <button data-t="sage" title="Шалфей"><i style="background:#6B9478"></i>Шалфей</button>
+  <button data-t="peach" class="on" title="Персик"><i style="background:#B0694C"></i>Персик</button>
   <button data-t="cocoa" title="Какао"><i style="background:#A0765A"></i>Какао</button>
   <button data-t="sky" title="Небо"><i style="background:#5A85A8"></i>Небо</button>
   <hr>
@@ -298,7 +298,7 @@
     function setP(p) {
       document.documentElement.setAttribute('data-photo', p);
       if (p === 'jacket' && window.loadJacket) window.loadJacket();
-      if (p === 'jacket' && document.documentElement.getAttribute('data-theme') === 'sky') set('sage');
+      if (p === 'jacket' && document.documentElement.getAttribute('data-theme') === 'sky') set('peach');
       pbs.forEach(function (b) { b.classList.toggle('on', b.dataset.p === p); });
     }
     pbs.forEach(function (b) { b.addEventListener('click', function () { setP(b.dataset.p); }); });
