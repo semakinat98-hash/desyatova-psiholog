@@ -63,14 +63,15 @@
   .nobr { white-space: nowrap; }
 
   /* ---------- плавное появление текста ---------- */
-  .rise { opacity: 0; transform: translateY(16px); filter: blur(6px); animation: rise 1.1s cubic-bezier(.2,.7,.2,1) forwards; }
-  .d1 { animation-delay: .1s; } .d2 { animation-delay: .3s; } .d3 { animation-delay: .5s; }
-  .d4 { animation-delay: .7s; } .d5 { animation-delay: .9s; } .d6 { animation-delay: 1.15s; }
-  @keyframes rise { to { opacity: 1; transform: none; filter: blur(0); } }
+  .rise { opacity: 0; transform: translateY(10px); animation: rise 1.4s cubic-bezier(.22,.61,.36,1) forwards; }
+  .d1 { animation-delay: .35s; } .d2 { animation-delay: .5s; } .d3 { animation-delay: .7s; }
+  .d4 { animation-delay: .85s; } .d5 { animation-delay: 1s; } .d6 { animation-delay: 1.15s; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
   /* фото только мягко проявляется, без движения */
-  .photo-in { opacity: 0; animation: fadeIn 1.6s ease .1s forwards; }
+  .photo-in, .visual .mist { opacity: 0; transition: opacity 2.2s cubic-bezier(.33,0,.2,1); }
+  .visual.ready .photo-in, .visual.ready .mist { opacity: 1; }
   @keyframes fadeIn { to { opacity: 1; } }
-  @media (prefers-reduced-motion: reduce) { .rise, .photo-in { animation: none; opacity: 1; transform: none; filter: none; } }
+  @media (prefers-reduced-motion: reduce) { .rise { animation: none; opacity: 1; transform: none; } .photo-in, .visual .mist { transition: none; opacity: 1; } }
 
   /* ---------- шапка ---------- */
   .top { position: relative; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 26px 6vw; }
@@ -95,12 +96,13 @@
 
   .pains { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font: italic 500 clamp(20px, 1.7vw, 25px)/1.3 var(--serif); color: var(--mute); }
   .cycle { display: inline-grid; color: var(--ink); }
-  .cycle > span { grid-area: 1 / 1; white-space: nowrap; opacity: 0; transform: translateY(.45em); filter: blur(4px); transition: opacity .7s, transform .7s, filter .7s; }
-  .cycle > span.on { opacity: 1; transform: none; filter: blur(0); }
-  .cycle > span.out { opacity: 0; transform: translateY(-.45em); filter: blur(4px); }
+  .cycle > span { grid-area: 1 / 1; white-space: nowrap; opacity: 0; transform: translateY(.3em); transition: opacity .9s ease, transform .9s ease; }
+  .cycle > span.on { opacity: 1; transform: none; }
+  .cycle > span.out { opacity: 0; transform: translateY(-.3em); transition-duration: .5s; }
+  .cycle > span.on { transition-delay: .4s; }
   .cycle::after { content: ""; grid-area: 1 / 1; align-self: end; height: 2px; margin-bottom: -4px; border-radius: 2px; background: linear-gradient(90deg, var(--gold), transparent); }
 
-  .sub { margin-top: 18px; max-width: 30em; font-size: 17px; line-height: 1.6; color: var(--mute); }
+  .sub { margin-top: 18px; max-width: 34em; font-size: 17px; line-height: 1.6; color: var(--mute); }
   .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 32px; }
   .btn { display: inline-flex; align-items: center; gap: 14px; padding: 19px 30px; border-radius: 999px; background: var(--btn); color: var(--btn-ink); font-weight: 700; font-size: 16px; box-shadow: 0 18px 32px -18px rgba(var(--sh),.9); transition: transform .3s, box-shadow .3s, background .3s; }
   .btn i { font-style: normal; transition: transform .3s; }
@@ -236,7 +238,7 @@
         <span>не&nbsp;находит друзей</span>
       </span>
     </p>
-    <p class="sub rise d4"><span class="ln">Работаю с&nbsp;детьми и&nbsp;семьями больше 20&nbsp;лет</span> <span class="ln">Помогаю родителям понять своего ребёнка</span> <span class="ln">и&nbsp;найти к&nbsp;нему подход</span></p>
+    <p class="sub rise d4"><span class="ln">Работаю с&nbsp;детьми и&nbsp;семьями больше 20&nbsp;лет</span> <span class="ln">Помогаю родителям понять&nbsp;ребёнка <span class="nobr">и&nbsp;найти к&nbsp;нему подход</span></span></p>
     <div class="actions rise d5">
       <a class="btn" href="#zapis" id="zapis">Записаться на&nbsp;консультацию <i>→</i></a>
       <a class="link" href="#">
@@ -302,6 +304,13 @@
     addEventListener('keydown', function (e) { var n = +e.key; if (n >= 1 && n <= names.length) set(names[n - 1]); });
     var v = +(new URLSearchParams(location.search).get('v') || 0); if (v >= 1 && v <= names.length) set(names[v - 1]);
   })();
+  // фото проявляется, когда картинка готова
+  (function () {
+    var v = document.querySelector('.visual'), img = document.querySelector('.photo img'), done = false;
+    function show() { if (done) return; done = true; requestAnimationFrame(function () { v.classList.add('ready'); }); }
+    if (img.decode) img.decode().then(show, show); else if (img.complete) show(); else img.addEventListener('load', show);
+    setTimeout(show, 2500);
+  })();
   // ситуации родителей сменяют друг друга
   (function () {
     var items = document.querySelectorAll('#cycle > span'), i = 0;
@@ -310,8 +319,8 @@
       var cur = items[i]; i = (i + 1) % items.length; var next = items[i];
       cur.classList.remove('on'); cur.classList.add('out');
       next.classList.remove('out'); next.classList.add('on');
-      setTimeout(function () { cur.classList.remove('out'); }, 750);
-    }, 2600);
+      setTimeout(function () { cur.classList.remove('out'); }, 950);
+    }, 3400);
   })();
 </script>
 </body>
