@@ -86,13 +86,13 @@
   /* ---------- главный экран ---------- */
   .stage { position: relative; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); align-items: center; padding: 0 6vw; min-height: calc(100vh - 220px); }
   .copy { position: relative; z-index: 3; padding: 2vh 0 4vh; grid-column: 1; grid-row: 1; }
-  .kicker { display: inline-flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--em); }
+  .kicker { display: inline-flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--em); }
   .kicker::before { content: ""; width: 34px; height: 1.5px; background: var(--gold); }
   h1 { margin-top: 22px; font: 600 clamp(32px, 3.45vw, 58px)/1.1 var(--serif); letter-spacing: -.012em; color: var(--deep); }
   h1 span { display: block; white-space: nowrap; }
   h1 em { display: inline; font-family: var(--em-font); font-style: var(--em-style); font-weight: 600; font-size: calc(1em * var(--em-scale)); color: var(--accent); }
 
-  .pains { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font: italic 500 clamp(20px, 1.7vw, 25px)/1.3 var(--serif); color: var(--mute); }
+  .pains { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font: italic 500 clamp(21px, 1.7vw, 24px)/1.3 var(--serif); color: var(--mute); }
   .cycle { display: inline-grid; color: var(--ink); }
   .cycle > span { grid-area: 1 / 1; white-space: nowrap; opacity: 0; transform: translateY(.3em); transition: opacity .9s ease, transform .9s ease; }
   .cycle > span.on { opacity: 1; transform: none; }
@@ -100,14 +100,14 @@
   .cycle > span.on { transition-delay: .4s; }
   .cycle::after { content: ""; grid-area: 1 / 1; align-self: end; height: 2px; margin-bottom: -4px; border-radius: 2px; background: linear-gradient(90deg, var(--gold), transparent); }
 
-  .sub { margin-top: 18px; max-width: 34em; font-size: 17px; line-height: 1.6; color: var(--mute); }
+  .sub { margin-top: 18px; max-width: 34em; font-size: 17px; line-height: 1.6; color: var(--ink); opacity: .82; }
   .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 32px; }
-  .btn { display: inline-flex; align-items: center; gap: 14px; padding: 19px 30px; border-radius: 999px; background: var(--btn); color: var(--btn-ink); font-weight: 700; font-size: 16px; box-shadow: 0 18px 32px -18px rgba(var(--sh),.9); transition: transform .3s, box-shadow .3s, background .3s; }
+  .btn { display: inline-flex; align-items: center; gap: 14px; padding: 19px 30px; border-radius: 999px; background: var(--btn); color: var(--btn-ink); font-weight: 700; font-size: 17px; box-shadow: 0 18px 32px -18px rgba(var(--sh),.9); transition: transform .3s, box-shadow .3s, background .3s; }
   .btn i { font-style: normal; transition: transform .3s; }
   .btn:hover, .pill:hover { background: var(--btn-h); transform: translateY(-2px); }
   .btn:hover i { transform: translateX(5px); }
   .btn:active, .pill:active { transform: translateY(0) scale(.97); transition-duration: .1s; }
-  .link { display: inline-flex; align-items: center; gap: 9px; font-weight: 600; font-size: 15.5px; color: var(--link); border-bottom: 1px solid var(--line); padding-bottom: 3px; transition: border-color .25s; }
+  .link { display: inline-flex; align-items: center; gap: 9px; font-weight: 600; font-size: 17px; color: var(--link); border-bottom: 1px solid var(--line); padding-bottom: 3px; transition: border-color .25s; }
   .link:hover { border-color: var(--link); }
   .link svg { width: 18px; height: 18px; }
   .note { margin-top: 16px; font-size: 14px; color: var(--mute); }
@@ -132,9 +132,9 @@
 
   /* ---------- три коротких факта внизу ---------- */
   .perks { position: relative; z-index: 3; display: grid; grid-template-columns: repeat(3, 1fr); list-style: none; margin: 0 6vw; padding: 24px 0 30px; border-top: 1px solid var(--line); }
-  .perks li { display: flex; align-items: center; gap: 14px; padding: 0 2vw; font-size: 15px; line-height: 1.35; color: var(--ink); border-left: 1px solid var(--line); }
+  .perks li { display: flex; align-items: center; gap: 14px; padding: 0 2vw; font-size: 17px; line-height: 1.35; color: var(--ink); border-left: 1px solid var(--line); }
   .perks li:first-child { border-left: 0; padding-left: 0; }
-  .perks small { display: block; margin-top: 3px; font-size: 13px; color: var(--mute); }
+  .perks small { display: block; margin-top: 3px; font-size: 14px; color: var(--mute); }
   .ic { display: grid; place-items: center; flex: none; width: 52px; height: 52px; border-radius: 16px; background: var(--ic-bg); box-shadow: 0 10px 18px -14px rgba(var(--sh),.7); }
   .ic svg { width: 30px; height: 30px; fill: var(--ic); }
   .ic svg .acc { fill: var(--gold); }
@@ -151,7 +151,12 @@
   /* ---------- ноутбук ---------- */
   @media (max-width: 1200px) {
     .menu a { padding: 10px 12px; font-size: 14.5px; }
-    .sub { font-size: 16px; }
+    /* основной текст на ноутбуке — 16 px везде */
+    .sub, .btn, .link, .perks li { font-size: 16px; }
+    .btn { padding: 18px 26px; }
+    .perks { margin: 0 4.5vw; }
+    .perks li { gap: 12px; padding: 0 1.2vw; }
+    .perks li:first-child { padding-left: 0; }
   }
 
   /* ---------- планшет и телефон ---------- */
@@ -173,22 +178,23 @@
                      mask-image: radial-gradient(ellipse 62% 56% at 50% 40%, #000 var(--mask-in, 62%), transparent 100%), linear-gradient(180deg, transparent 0%, #000 16%, #000 62%, transparent 96%); }
     .photo img { object-position: 50% 4%; }
     .rate { justify-content: center; font-size: 13px; }
+    .perks small { font-size: 13px; }
 
     .copy { margin-top: -9vh; padding: 0 0 8px; }
-    .kicker { font-size: 12.5px; letter-spacing: .13em; gap: 10px; }
+    .kicker { font-size: 13px; letter-spacing: .12em; gap: 10px; }
     .kicker::before { width: 24px; }
     h1 { margin-top: 14px; font-size: clamp(24px, 6.85vw, 40px); line-height: 1.14; }
-    .pains { margin-top: 18px; font-size: 19px; display: block; }
+    .pains { margin-top: 18px; font-size: 20px; display: block; }
     .pains .lead { display: block; margin-bottom: 2px; }
 
     .sub { margin-top: 14px; font-size: 15.5px; line-height: 1.55; }
     .actions { flex-direction: column; align-items: stretch; gap: 16px; margin-top: 24px; }
-    .btn { justify-content: center; padding: 18px 22px; font-size: 16px; }
-    .link { align-self: center; }
+    .btn { justify-content: center; padding: 18px 22px; font-size: 15.5px; }
+    .link { align-self: center; font-size: 15.5px; }
     .note { text-align: center; margin-top: 12px; font-size: 13px; }
 
     .perks { grid-template-columns: 1fr; margin: 26px 24px 0; padding: 8px 0 28px; }
-    .perks li { padding: 14px 0; border-left: 0; border-top: 1px solid var(--line); }
+    .perks li { padding: 14px 0; font-size: 15.5px; border-left: 0; border-top: 1px solid var(--line); }
     .perks li:first-child { border-top: 0; }
     /* на телефоне — маленький столбик цветных точек слева над фото, уезжает при прокрутке */
     .switch { position: absolute; top: 98px; left: 12px; right: auto; transform: none; padding: 4px; border-radius: 20px; }
